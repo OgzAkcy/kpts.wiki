@@ -82,6 +82,28 @@
 
         use Illuminate\Support\Facades\Schema;
         Schema::defaultStringLength(191);
+12- Veritabanı uygulama örnekleri yardımcı kodlar
 
+        Önce 
+        php artisan make:migration create_users_table
+        şeklinde çoğul olarak yazıyoruz sonra dosyaya gerekli bilgileri girdikten sonra alttaki komutları 
+        çalıştırıyoruz.
+        php artisan migrate
+        İlgili veritabanı tablosu oluşunca aşağıdaki kodu yazıyoruz.
+        php artisan make:model user
+        model tekil migrate edilen veritabanı tablo ismi çoğul olacak
 
+        model dosyasına
+        class User extends Model {
+	
+	protected $table = 'Users';
+	protected $fillable =['ad','email'];
+
+}
+        eklenecek
+        route dosyasının üstüne
+        use App\User; şeklinde yolunu belirt
+https://www.youtube.com/watch?v=yxBJgeuMOjQ
+
+burayı izle
 
