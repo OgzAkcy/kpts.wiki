@@ -78,3 +78,10 @@
 
 	git clone  https://github.com/OgzAkcy/kpts.git
 
+11- migratede sorun çıkarsa yapılacak işlem app/providers/appservicesproviders.php deki değişiklikler
+
+        use Illuminate\Support\Facades\Schema;
+        Schema::defaultStringLength(191);
+
+
+
