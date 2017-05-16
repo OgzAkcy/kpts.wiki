@@ -107,3 +107,21 @@ https://www.youtube.com/watch?v=yxBJgeuMOjQ
 
 burayı izle
 
+Barrywdh/laravel/Debugbar  // app içine ‘Barryvdh\Debugbar\ServiceProvider’,
+facadesi varsa alttaki bölüme 
+‘Debugbar’ => ‘Barryvdh\Debugbar\Facade’,
+komut satırına 
+php arisan vendor:punlish
+yazıp publish ediyorsun
+diğer paket
+composer require baeeyvdh/laravel-ide-helper
+
+aynı şekilde yukarıdaki gibi providere ekle
+facadesi varsa ekle
+
+Illuminate/html
+
+laracast generator
+doctrine/dbal
+Intervention/image
+https://www.youtube.com/watch?v=5lk3fLiRjfA
