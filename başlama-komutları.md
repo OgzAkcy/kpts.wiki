@@ -78,50 +78,86 @@
 
 	git clone  https://github.com/OgzAkcy/kpts.git
 
+
 11- migratede sorun çıkarsa yapılacak işlem app/providers/appservicesproviders.php deki değişiklikler
 
         use Illuminate\Support\Facades\Schema;
         Schema::defaultStringLength(191);
-12- Veritabanı uygulama örnekleri yardımcı kodlar
 
-        Önce 
+12- Veritabanı uygulama örnekleri yardımcı kodlar Önce 
+
         php artisan make:migration create_users_table
-        şeklinde çoğul olarak yazıyoruz sonra dosyaya gerekli bilgileri girdikten sonra alttaki komutları 
-        çalıştırıyoruz.
-        php artisan migrate
-        İlgili veritabanı tablosu oluşunca aşağıdaki kodu yazıyoruz.
-        php artisan make:model user
-        model tekil migrate edilen veritabanı tablo ismi çoğul olacak
 
-        model dosyasına
+* şeklinde çoğul olarak yazıyoruz sonra dosyaya gerekli bilgileri girdikten sonra alttaki komutları çalıştırıyoruz.
+
+        php artisan migrate
+
+* İlgili veritabanı tablosu oluşunca aşağıdaki kodu yazıyoruz.
+
+        php artisan make:model user
+
+* model tekil migrate edilen veritabanı tablo ismi çoğul olacak model dosyasına
+
         class User extends Model {
 	
 	protected $table = 'Users';
 	protected $fillable =['ad','email'];
 
-}
-        eklenecek
-        route dosyasının üstüne
+	}
+
+* eklenecek route dosyasının üstüne https://www.youtube.com/watch?v=yxBJgeuMOjQ
+
         use App\User; şeklinde yolunu belirt
-https://www.youtube.com/watch?v=yxBJgeuMOjQ
 
-burayı izle
+* burayı izle
 
-Barrywdh/laravel/Debugbar  // app içine ‘Barryvdh\Debugbar\ServiceProvider’,
-facadesi varsa alttaki bölüme 
-‘Debugbar’ => ‘Barryvdh\Debugbar\Facade’,
-komut satırına 
-php arisan vendor:punlish
-yazıp publish ediyorsun
-diğer paket
-composer require baeeyvdh/laravel-ide-helper
 
-aynı şekilde yukarıdaki gibi providere ekle
-facadesi varsa ekle
+13- Laravel paketleri
 
-Illuminate/html
+	Barrywdh/laravel/Debugbar 	// https://github.com/barryvdh/laravel-debugbar 
+		
+		composer require barryvdh/laravel-debugbar					// Kurulum komutu
+	
+		Barryvdh\Debugbar\ServiceProvider::class,					// Providers' e eklenecek
+		'Debugbar' => Barryvdh\Debugbar\Facade::class,					// Facade' e eklenecek	
+		
+		php artisan vendor:publish --provider="Barryvdh\Debugbar\ServiceProvider"    	// Publish Komutu
 
-laracast generator
-doctrine/dbal
-Intervention/image
-https://www.youtube.com/watch?v=5lk3fLiRjfA
+ 	Barryvdh/laravel-ide-helper	// https://github.com/barryvdh/laravel-ide-helper
+
+		composer require barryvdh/laravel-ide-helper					// Kurulum komutu
+
+		Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider::class,			// Providers' e eklenecek
+
+ 
+
+	laravelcollective/html		// https://laravelcollective.com/docs/5.4/html
+
+		composer require laravelcollective/html						// Kurulum komutu
+		
+		Collective\Html\HtmlServiceProvider::class,					// Providers' e eklenecek
+
+      		'Form' => Collective\Html\FormFacade::class,					// Aliases' e eklenecek	
+      		'Html' => Collective\Html\HtmlFacade::class,					// Aliases' e eklenecek	
+
+	laracast generator
+
+		composer require laracasts/generators						// Kurulum komutu
+
+		'Laracasts\Generators\GeneratorsServiceProvider'				// Providers' e eklenecek
+
+
+	doctrine/dbal			// https://packagist.org/packages/doctrine/dbal
+
+		composer require doctrine/dbal							// Kurulum komutu
+
+	intervention/image		// https://packagist.org/packages/intervention/image
+
+
+		composer require intervention/image						// Kurulum komutu 
+
+		Intervention\Image\ImageServiceProvider::class					// Providers' e eklenecek
+		'Image' => Intervention\Image\Facades\Image::class				// Aliases' e eklenecek	
+
+
+
